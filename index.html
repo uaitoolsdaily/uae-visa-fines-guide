@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAE Visa Overstay Fine Calculator (AED 50 a Day)</title>
+<meta name="description" content="Free UAE visa overstay fine calculator. Enter days overstayed or your visa expiry date to estimate the fine at AED 50 per day.">
+<link rel="canonical" href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">
+<link rel="alternate" hreflang="en" href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/">
+<link rel="alternate" hreflang="ar" href="https://uaitoolsdaily.github.io/uae-visa-fines-guide/ar.html">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the overstay fine in the UAE?","acceptedAnswer":{"@type":"Answer","text":"The government lists AED 50 per day for visit, tourist and residence visas."}},{"@type":"Question","name":"Do weekends count?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every calendar day is counted."}},{"@type":"Question","name":"Is there a grace period?","acceptedAnswer":{"@type":"Answer","text":"Some cases have one, such as after a residence visa is cancelled. Confirm yours with ICP or GDRFA."}},{"@type":"Question","name":"Where do I check my fine?","acceptedAnswer":{"@type":"Answer","text":"Use the official ICP smart services or the GDRFA fines inquiry."}}]}</script>
+</head>
+<body>
+<header><div class="wrap"><a href="./">UAE Visa Fine Calculators</a><a class="lang" href="ar.html">العربية</a></div></header>
+<main class="wrap">
+<h1>UAE Visa Overstay Fine Calculator</h1>
+<p class="lead">Estimate the fine if your visit, tourist or residence visa has expired.</p>
+<form id="f" class="card" novalidate>
+  <label for="days">Days overstayed (if you know)</label>
+  <input id="days" name="days" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20">
+  <label for="expiry">Or visa expiry date</label>
+  <input id="expiry" name="expiry" type="date">
+  <label for="grace">Grace days (if your visa type has any)</label>
+  <input id="grace" name="grace" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0">
+  <button type="submit">Calculate</button>
+  <div id="err" class="err" role="alert"></div>
+</form>
+<div id="result" class="card" aria-live="polite"></div>
+<div class="ad"></div>
+<div class="note"><strong>Check the official source.</strong> Visa fines, grace periods and Golden Visa rules change, and they differ by visa type and emirate. These tools give an estimate only. Always confirm the exact amount on the official ICP (icp.gov.ae) or GDRFA services before you pay or travel. This is not legal advice.</div>
+<h2>How the overstay fine works</h2><ul><li>The UAE government lists a unified fine of <strong>AED 50 per day</strong> for staying after a visit, tourist or residence visa expires or is cancelled.</li><li>The fine counts every calendar day, including weekends and public holidays.</li><li>Grace periods exist for some situations, such as after a residence visa is cancelled, but reports on the exact length differ, so confirm yours with ICP or GDRFA.</li><li>Other fees such as an exit permit and service charges are extra.</li></ul><p>Example: 20 days over with no grace period is 20 × AED 50 = <strong>AED 1,000</strong>.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>What is the overstay fine in the UAE?</summary><p>The government lists AED 50 per day for visit, tourist and residence visas.</p></details>
+<details><summary>Do weekends count?</summary><p>Yes. Every calendar day is counted.</p></details>
+<details><summary>Is there a grace period?</summary><p>Some cases have one, such as after a residence visa is cancelled. Confirm yours with ICP or GDRFA.</p></details>
+<details><summary>Where do I check my fine?</summary><p>Use the official ICP smart services or the GDRFA fines inquiry.</p></details>
+<h2>More tools</h2>
+<ul><li><a href="./">Visa overstay fine calculator</a></li><li><a href="visa-expiry-days-left-calculator.html">Visa expiry days left</a></li><li><a href="golden-visa-eligibility-checker.html">Golden Visa eligibility checker</a></li><li><a href="examples.html">Overstay fine examples</a></li><li><a href="https://uaitoolsdaily.github.io/uae-gratuity/">End of service gratuity calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-vat-calculator/">VAT, property fees and corporate tax calculators</a></li><li><a href="https://uaitoolsdaily.github.io/uae-car-loan-calculator/">UAE car loan EMI calculator</a></li><li><a href="https://uaitoolsdaily.github.io/uae-expat-letters/">Free UAE letter templates and checklists</a></li><li><a href="https://uaitoolsdaily.github.io/uae-salary-calculator/">UAE salary, overtime and cost of living calculators</a></li></ul>
+</main>
+<footer><div class="wrap">© UAE Visa Fine Calculators · <a href="privacy.html">Privacy</a> · Not legal advice.</div></footer>
+<script>
+(function(){
+var f=document.getElementById("f"),out=document.getElementById("result"),err=document.getElementById("err");
+function money(n){return "AED "+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fail(m){err.textContent=m;err.style.display="block";out.style.display="none";}
+function show(h){err.style.display="none";out.innerHTML=h;out.style.display="block";out.scrollIntoView({behavior:"smooth",block:"nearest"});}
+f.addEventListener("submit",function(e){e.preventDefault();
+var d=parseFloat(f.days.value),g=parseFloat(f.grace.value)||0,ex=f.expiry.value;
+if(ex&&!(d>0)){var t=new Date();t.setHours(0,0,0,0);var e=new Date(ex+"T00:00:00");d=Math.round((t-e)/86400000);}
+if(isNaN(d)||g<0)return fail("Please enter the number of days or the visa expiry date.");
+var billable=Math.max(d-g,0),fine=billable*50;
+show('<div>Estimated overstay fine</div><div class="big">'+money(fine)+'</div><table><tr><td>Days overstayed</td><td>'+Math.max(d,0)+'</td></tr><tr><td>Grace days deducted</td><td>'+g+'</td></tr><tr><td>Days charged</td><td>'+billable+'</td></tr><tr><td>Daily fine</td><td>'+money(50)+'</td></tr></table><p>This figure does not include service, exit or other fees.</p>');
+});
+})();
+</script>
+</body>
+</html>
